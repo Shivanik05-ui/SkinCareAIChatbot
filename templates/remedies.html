@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Natural Remedies | AI Skincare Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      background: linear-gradient(to right, #ffe6f0, #e3f8fa);
+      font-family: 'Poppins', sans-serif;
+      padding: 40px;
+    }
+
+    .container {
+      width: 80%;
+      margin: auto;
+      background: #fff;
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #ff70a6;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .remedy {
+      background: #fafafa;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 15px 0;
+      border-left: 6px solid #ff70a6;
+    }
+
+    h2 {
+      color: #444;
+    }
+
+    p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    a.btn-back {
+      display: inline-block;
+      background: linear-gradient(to right, #ff70a6, #ff9770);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    a.btn-back:hover {
+      background: linear-gradient(to right, #ff9770, #ff70a6);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌿 Natural Skincare Remedies</h1>
+
+    <div class="remedy">
+      <h2>💧 Dry Skin</h2>
+      <p>Mix aloe vera gel and honey for deep hydration. Use coconut or olive oil before bed to lock in moisture.</p>
+    </div>
+
+    <div class="remedy">
+      <h2>🌿 Oily Skin / Acne</h2>
+      <p>Apply Multani Mitti (Fuller’s Earth) with rose water twice a week. Aloe vera and lemon juice also help control excess oil.</p>
+    </div>
+
+    <div class="remedy">
+      <h2>🍯 Dull Skin</h2>
+      <p>Use a honey and turmeric mask twice a week. Include fruits rich in Vitamin C like oranges, papaya, and strawberries in your diet.</p>
+    </div>
+
+    <div class="remedy">
+      <h2>☀️ Sun Damage</h2>
+      <p>Apply aloe vera gel with a few drops of vitamin E oil. Use cucumber or rose water to cool the skin naturally.</p>
+    </div>
+
+    <div class="remedy">
+      <h2>✨ Dark Spots / Pigmentation</h2>
+      <p>Mix potato juice with lemon juice and apply daily. Turmeric and curd paste also help reduce dark spots naturally.</p>
+    </div>
+
+    <div style="text-align:center;">
+      <a href="/dashboard" class="btn-back">⬅ Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

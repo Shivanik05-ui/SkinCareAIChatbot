@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hair Results | SkinSync</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>🌸 Personalized Hair Growth & Care Plan</h2>
+
+        <h3>🥗 Diet Plan</h3>
+        <ul>
+            {% for item in diet %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>🗓️ Weekly Hair Routine</h3>
+        <ul>
+            {% for day, task in routine.items() %}
+            <li><b>{{ day }}:</b> {{ task }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>💧 Recommended Serums</h3>
+        <ul>
+            {% for serum in serums %}
+            <li>{{ serum }}</li>
+            {% endfor %}
+        </ul>
+
+        <a href="/haircare" class="btn">🔙 Try Again</a>
+    </div>
+</body>
+</html>

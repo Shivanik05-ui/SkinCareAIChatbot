@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | AI Skincare Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      background: linear-gradient(to right, #f8d7e3, #d7f3f5);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .dashboard {
+      width: 70%;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 25px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      color: #ff70a6;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 40px;
+    }
+
+    .options {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 250px;
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 18px rgba(255, 112, 166, 0.4);
+    }
+
+    .card h3 {
+      color: #ff70a6;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: linear-gradient(to right, #ff70a6, #ff9770);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #ff9770, #ff70a6);
+      box-shadow: 0 4px 10px rgba(255, 112, 166, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h1>Hi {{ username }} 💖</h1>
+    <p>Welcome to your personalized skincare hub! Choose where you’d like to go 🌸</p>
+
+    <div class="options">
+      <div class="card">
+        <h3>💬 Chatbot</h3>
+        <p>Talk to your AI skincare buddy and get personalized advice.</p>
+        <a href="/chat" class="btn">Open Chat</a>
+      </div>
+
+      <div class="card">
+        <h3>🌿 Remedies</h3>
+        <p>Explore natural remedies for acne, dullness, and glowing skin.</p>
+        <a href="/remedies" class="btn">View Remedies</a>
+      </div>
+
+      <div class="card">
+        <h3>🧴 Products</h3>
+        <p>Find the best skincare products from brands like The Ordinary, Cetaphil, and more.</p>
+        <a href="/products" class="btn">Find Products</a>
+      </div>
+
+      <div class="card">
+        <h3>🗓️ Routine Planner</h3>
+        <p>Let AI create your daily skincare routine and send you reminders.</p>
+        <a href="/planner" class="btn">Create Routine</a>
+      </div>
+
+      <!-- 🌟 NEW CARD ADDED HERE -->
+      <div class="card">
+        <h3>🔍 Know Your Skin Type</h3>
+        <p>Take a short quiz to find out whether your skin is Dry, Oily, or Combination type!</p>
+        <a href="/skinquiz" class="btn">Start Quiz</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

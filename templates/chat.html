@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat with SkinSync</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  
+  <!-- 🌸 LOGO SECTION -->
+  <div class="logo-section">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="SkinSync Logo" class="logo">
+    <h1>SkinSync</h1>
+    <p class="tagline">Smart skincare, Sync with your skin’s needs.</p>
+  </div>
+
+  <!-- 💬 CHAT CONTAINER -->
+  <div class="chat-container">
+    <h2>💬 AI Skincare Chatbot</h2>
+
+    <div id="chat-box">
+      <div class="bot-message">Hi Shivani! 🌸 I’m your AI skincare buddy. Let’s learn about your skin!</div>
+    </div>
+
+    <div class="input-box">
+      <input type="text" id="userInput" placeholder="Type your details or questions..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <!-- 🏠 BACK TO HOME BUTTON -->
+    <div class="back-home">
+      <a href="/" class="btn">⬅ Back to Home</a>
+    </div>
+  </div>
+
+  <footer>
+    Made with 💖 by <span>SkinSync</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

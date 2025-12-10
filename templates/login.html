@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | AI Skincare Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    /* Extra style just for login page */
+    .login-container {
+      width: 400px;
+      margin: 100px auto;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .login-container h1 {
+      font-size: 2rem;
+      color: #ff70a6;
+      margin-bottom: 10px;
+    }
+
+    .login-container p {
+      color: #555;
+      font-size: 1rem;
+      margin-bottom: 25px;
+    }
+
+    input[type="text"], input[type="email"] {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #ff70a6;
+      box-shadow: 0 0 8px rgba(255, 112, 166, 0.3);
+    }
+
+    .btn-login {
+      background: linear-gradient(to right, #ff70a6, #ff9770);
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(255, 112, 166, 0.4);
+    }
+
+    .nav-links {
+      margin-top: 25px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: #ff70a6;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 10px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ff9770;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <h1>Welcome 💖</h1>
+    <p>Sign in to discover your personalized skincare world 🌸</p>
+
+    <form action="/login" method="POST">
+      <input type="text" name="name" placeholder="Enter your name" required><br>
+      <input type="email" name="email" placeholder="Enter your email" required><br>
+      <button class="btn-login" type="submit">Login</button>
+    </form>
+
+    <div class="nav-links">
+      <p>Explore More:</p>
+      <a href="/remedies">🌿 Natural Remedies</a> |
+      <a href="/products">🧴 Best Products</a> |
+      <a href="/stores">🛍️ Stores Near Me</a>
+    </div>
+  </div>
+</body>
+</html>

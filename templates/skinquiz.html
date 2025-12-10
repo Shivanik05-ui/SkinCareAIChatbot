@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Know Your Skin Type | AI Skincare Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      background: linear-gradient(to right, #ffe6f0, #e3f8fa);
+      font-family: 'Poppins', sans-serif;
+      padding: 40px;
+    }
+
+    .quiz-container {
+      width: 70%;
+      margin: auto;
+      background: #fff;
+      border-radius: 25px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff70a6;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      margin: 25px 0;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    button {
+      background: linear-gradient(to right, #ff70a6, #ff9770);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #ff9770, #ff70a6);
+    }
+
+    .result-box {
+      margin-top: 30px;
+      background: #fafafa;
+      padding: 25px;
+      border-radius: 15px;
+      border-left: 6px solid #ff70a6;
+      display: none;
+    }
+
+    a.back-btn {
+      display: inline-block;
+      margin-top: 25px;
+      text-decoration: none;
+      background: linear-gradient(to right, #ff70a6, #ff9770);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>🔍 Know Your Skin Type</h1>
+    <form id="skinQuiz">
+      <div class="question">
+        <p>1️⃣ How does your skin feel right after washing your face (without moisturizer)?</p>
+        <label><input type="radio" name="q1" value="dry"> Tight or flaky</label>
+        <label><input type="radio" name="q1" value="oily"> Shiny or greasy</label>
+        <label><input type="radio" name="q1" value="combo"> Shiny on T-zone, dry on cheeks</label>
+      </div>
+
+      <div class="question">
+        <p>2️⃣ By midday, how does your face usually look?</p>
+        <label><input type="radio" name="q2" value="dry"> Dull and rough</label>
+        <label><input type="radio" name="q2" value="oily"> Very shiny</label>
+        <label><input type="radio" name="q2" value="combo"> Shiny nose and forehead only</label>
+      </div>
+
+      <div class="question">
+        <p>3️⃣ How often do you experience breakouts?</p>
+        <label><input type="radio" name="q3" value="dry"> Rarely</label>
+        <label><input type="radio" name="q3" value="oily"> Often</label>
+        <label><input type="radio" name="q3" value="combo"> Occasionally on T-zone</label>
+      </div>
+
+      <button type="submit">Find My Skin Type</button>
+    </form>
+
+    <div class="result-box" id="resultBox"></div>
+
+    <a href="/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+  </div>
+
+  <script>
+    document.getElementById("skinQuiz").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const answers = Array.from(document.querySelectorAll("input[type=radio]:checked")).map(a => a.value);
+      if (answers.length < 3) {
+        alert("Please answer all questions!");
+        return;
+      }
+
+      const counts = { dry: 0, oily: 0, combo: 0 };
+      answers.forEach(a => counts[a]++);
+
+      let skinType = "";
+      if (counts.dry >= 2) skinType = "Dry Skin 💧";
+      else if (counts.oily >= 2) skinType = "Oily Skin 🌿";
+      else skinType = "Combination Skin 🌸";
+
+      const box = document.getElementById("resultBox");
+      box.style.display = "block";
+      box.innerHTML = `<h3>Your Skin Type: ${skinType}</h3>
+        <p>Here’s what suits you best:</p>
+        ${
+          skinType.includes("Dry")
+            ? "Use hydrating cleansers, aloe vera, and Vitamin E-based creams."
+            : skinType.includes("Oily")
+            ? "Use foaming cleansers, niacinamide serums, and oil-free moisturizers."
+            : "Use gentle cleansers, balance toner, and lightweight gel creams."
+        }`;
+    });
+  </script>
+</body>
+</html>

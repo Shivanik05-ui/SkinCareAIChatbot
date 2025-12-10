@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Best Products | AI Skincare Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      background: linear-gradient(to right, #e3f8fa, #ffe6f0);
+      font-family: 'Poppins', sans-serif;
+      padding: 40px;
+    }
+    .container {
+      width: 85%;
+      margin: auto;
+      background: #fff;
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #ff70a6;
+      margin-bottom: 30px;
+    }
+    .skin-section {
+      margin-bottom: 40px;
+    }
+    h2 {
+      color: #444;
+      margin-bottom: 10px;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #fafafa;
+      margin: 8px 0;
+      padding: 10px 15px;
+      border-left: 6px solid #ff70a6;
+      border-radius: 10px;
+    }
+    a.store-link {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      background: linear-gradient(to right, #ff70a6, #ff9770);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+    a.store-link:hover {
+      background: linear-gradient(to right, #ff9770, #ff70a6);
+    }
+    .map-btn {
+      display: block;
+      text-align: center;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧴 Best Skincare Products by Skin Type</h1>
+
+    <div class="skin-section">
+      <h2>💧 Dry Skin</h2>
+      <ul>
+        <li>Cetaphil Moisturizing Cream</li>
+        <li>The Ordinary Hyaluronic Acid 2% + B5</li>
+        <li>Neutrogena Hydro Boost Water Gel</li>
+      </ul>
+      <a class="store-link" href="https://www.nykaa.com/search/result/?q=dry%20skin%20moisturizer" target="_blank">Buy Online</a>
+    </div>
+
+    <div class="skin-section">
+      <h2>🌿 Oily / Acne-Prone Skin</h2>
+      <ul>
+        <li>Minimalist Niacinamide Serum</li>
+        <li>La Shield Oil-Free Sunscreen SPF 40</li>
+        <li>The Derma Co 2% Salicylic Acid Gel</li>
+      </ul>
+      <a class="store-link" href="https://www.nykaa.com/search/result/?q=oily%20skin%20products" target="_blank">Buy Online</a>
+    </div>
+
+    <div class="skin-section">
+      <h2>🍯 Dull Skin / Pigmentation</h2>
+      <ul>
+        <li>The Ordinary Vitamin C Suspension 23%</li>
+        <li>L’Oréal Revitalift Bright Reveal Cleanser</li>
+        <li>Dot & Key Glow C Serum</li>
+      </ul>
+      <a class="store-link" href="https://www.nykaa.com/search/result/?q=vitamin%20C%20serum" target="_blank">Buy Online</a>
+    </div>
+
+    <div class="skin-section">
+      <h2>☀️ Sunscreens (All Skin Types)</h2>
+      <ul>
+        <li>Re’equil Ultra Matte Dry Touch Sunscreen SPF 50</li>
+        <li>La Shield SPF 40</li>
+        <li>Neutrogena Ultra Sheer SPF 50+</li>
+      </ul>
+      <a class="store-link" href="https://www.nykaa.com/search/result/?q=sunscreen" target="_blank">Buy Online</a>
+    </div>
+
+    <div class="map-btn">
+      <a class="store-link" href="https://www.google.com/maps/search/skincare+stores+near+me/" target="_blank">
+        🗺️ Find Stores Near Me
+      </a>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+      <a href="/dashboard" class="store-link">⬅ Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

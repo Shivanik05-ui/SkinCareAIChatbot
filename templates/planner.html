@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkinSync — Routine & Health Planner</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff5f8;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            color: #e75480;
+            margin-top: 20px;
+        }
+        section {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 25px;
+            width: 70%;
+            margin: 25px auto;
+        }
+        input, select, button {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            width: 80%;
+            max-width: 400px;
+        }
+        button {
+            background: #e75480;
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #d14570;
+        }
+        #output {
+            margin-top: 20px;
+            font-size: 1.1em;
+            line-height: 1.6em;
+            text-align: left;
+            background: #ffe4eb;
+            border-radius: 10px;
+            padding: 15px;
+            width: 70%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🌸 SkinSync Health & Diet Planner</h1>
+
+<!-- 🩷 Period Tracker Section -->
+<section>
+    <h2>📅 Track Your Period</h2>
+    <input type="date" id="last_period" placeholder="Last Period Date">
+    <input type="number" id="cycle_length" placeholder="Average Cycle Length (days)" value="28">
+    <button onclick="trackPeriod()">Track</button>
+</section>
+
+<!-- 🍎 Diet Planner Section -->
+<section>
+    <h2>🥗 Get Personalized Skin Diet</h2>
+    <select id="skin_type">
+        <option value="">-- Select Skin Type --</option>
+        <option value="Dry">Dry</option>
+        <option value="Oily">Oily</option>
+        <option value="Dull">Dull</option>
+        <option value="Healthy">Healthy</option>
+    </select>
+
+    <select id="goal">
+        <option value="">-- Choose Goal --</option>
+        <option value="glow">Glow & Radiance</option>
+        <option value="acne_control">Acne Control</option>
+        <option value="hydration">Hydration Boost</option>
+    </select>
+    <button onclick="getDietPlan()">Get Diet Plan</button>
+</section>
+
+<!-- 🌸 Combined Plan Section -->
+<section>
+    <h2>💫 Combined Hormone + Skin Health Plan</h2>
+    <select id="period_cycle">
+        <option value="regular">Regular</option>
+        <option value="irregular">Irregular</option>
+        <option value="pcod">PCOD</option>
+        <option value="pcos">PCOS</option>
+    </select>
+    <button onclick="getCombinedPlan()">Generate Combined Plan</button>
+</section>
+
+<!-- 🩵 Output Section -->
+<div id="output"></div>
+
+<script>
+async function trackPeriod() {
+    const data = {
+        last_period_date: document.getElementById('last_period').value,
+        avg_cycle_length: document.getElementById('cycle_length').value
+    };
+    const res = await fetch("/track_period", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    document.getElementById("output").innerHTML =
+        `<h3>🩸 Period Tracker Result</h3>
+         <p><b>Next Period Date:</b> ${result.next_period}</p>
+         <p><b>Current Phase:</b> ${result.phase}</p>`;
+}
+
+async function getDietPlan() {
+    const data = {
+        skin_type: document.getElementById('skin_type').value,
+        goal: document.getElementById('goal').value
+    };
+    const res = await fetch("/diet_plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    document.getElementById("output").innerHTML =
+        `<h3>🥗 Personalized Diet Plan</h3>
+         <p>${result.message}</p>
+         <ul>${result.foods.map(f => `<li>${f}</li>`).join('')}</ul>`;
+}
+
+async function getCombinedPlan() {
+    const data = {
+        skin_type: document.getElementById('skin_type').value,
+        goal: document.getElementById('goal').value,
+        period_cycle: document.getElementById('period_cycle').value
+    };
+    const res = await fetch("/combined_plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    document.getElementById("output").innerHTML =
+        `<h3>💫 Combined Plan</h3>
+         <p><b>Diet Tip:</b> ${result.diet_tip}</p>
+         <p><b>Hormone Insight:</b> ${result.hormone_note}</p>
+         <ul>${result.suggestions.map(s => `<li>${s}</li>`).join('')}</ul>`;
+}
+</script>
+
+</body>
+</html>
